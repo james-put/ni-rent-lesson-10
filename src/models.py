@@ -96,6 +96,12 @@ class Apartment(BaseModel):
         ------
             FileNotFoundError: If `file_path` does not exist.
             AssertionError: If the root JSON value is not a dictionary.
+
+        Example:
+        -------
+            >>> apartments = Apartment.from_json_file("data/apartments.json")
+            >>> list(apartments.keys())
+            ['apart-polanka']
         """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
